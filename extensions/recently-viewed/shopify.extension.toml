@@ -1,0 +1,14 @@
+api_version = "2024-10"
+
+[[extensions]]
+name = "Recently Viewed Products"
+handle = "recently-viewed"
+type = "theme"
+uid = "recently-viewed-00000000-0000-4000-8000-000000000001"
+description = "Shows shoppers the products they viewed most recently, with a quick Add to cart — no cookies, no tracking, stored in the shopper's own browser."
+
+  [[extensions.targeting]]
+  target = "section"
+
+  [extensions.capabilities]
+  block_templates = ["product", "index", "cart"]

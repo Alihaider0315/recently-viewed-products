@@ -1,0 +1,59 @@
+{% comment %}
+  Recently Viewed Products — app block for product / home / cart templates.
+  The widget tracks product-page views in the shopper's own browser
+  (localStorage, no cookies, no tracking) and renders the last products
+  they looked at, fetched from each product's public /products/<handle>.js
+  feed. All behaviour lives in assets/recently-viewed.js; settings are
+  passed through data attributes so the theme editor stays the source
+  of truth.
+{% endcomment %}
+
+<div
+  class="rvp"
+  data-recently-viewed
+  data-shop="{{ shop.permanent_domain | escape }}"
+  data-current-handle="{{ product.handle | escape }}"
+  data-heading="{{ block.settings.heading | default: 'Recently viewed' | escape }}"
+  data-max-items="{{ block.settings.max_items | default: 6 }}"
+  data-show-price="{{ block.settings.show_price }}"
+  data-show-vendor="{{ block.settings.show_vendor }}"
+  data-show-add-to-cart="{{ block.settings.show_add_to_cart }}"
+  data-show-clear="{{ block.settings.show_clear_button }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  style="--rvp-accent: {{ block.settings.accent_color | default: '#008060' }};"
+  {{ block.shopify_attributes }}
+>
+  <div class="rvp__head" data-rvp-head hidden>
+    <span class="rvp__title">{{ block.settings.heading | default: 'Recently viewed' | escape }}</span>
+    <button type="button" class="rvp__clear" data-rvp-clear hidden>Clear</button>
+  </div>
+
+  <p class="rvp__status" data-rvp-status hidden>Loading recently viewed products…</p>
+
+  <div class="rvp__list" data-rvp-list></div>
+
+  <p class="rvp__empty" data-rvp-empty hidden>You haven't viewed any products yet.</p>
+
+  {% if request.design_mode %}
+    <p class="rvp__hint">Recently Viewed Products: this block shows the products the shopper viewed most recently. In the live store it stays hidden until the shopper has viewed at least one product.</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Recently Viewed Products",
+  "target": "section",
+  "stylesheet": "recently-viewed.css",
+  "javascript": "recently-viewed.js",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" },
+    { "type": "range", "id": "max_items", "label": "Max products shown", "min": 1, "max": 12, "step": 1, "default": 6 },
+    { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor / brand", "default": false },
+    { "type": "checkbox", "id": "show_add_to_cart", "label": "Show quick Add to cart button", "default": true },
+    { "type": "checkbox", "id": "show_clear_button", "label": "Show Clear button", "default": true },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#008060" }
+  ],
+  "presets": [{ "name": "Recently Viewed Products" }]
+}
+{% endschema %}

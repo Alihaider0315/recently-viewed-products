@@ -1,0 +1,43 @@
+# This file stores configurations for your Shopify app.
+
+# client_id linked 2026-12-06: Partner app "Recently Viewed Products" (app ID 456475475969) in org Digitrix.
+client_id = "bf5a012f589df0e2da9fdd7ec6692024"
+name = "Recently Viewed Products"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# The widget works entirely on public storefront data (products/<handle>.js)
+# plus the shopper's own browser storage, so the admin only needs
+# read_products for future product-aware features.
+scopes = "read_products"
+
+[webhooks]
+api_version = "2026-04"
+
+  # Handled by: /app/routes/webhooks.app.uninstalled.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = ["app/uninstalled"]
+
+  # Handled by: /app/routes/webhooks.app.scopes_update.tsx
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  # Mandatory compliance topics for public apps only
+  # See: https://shopify.dev/docs/apps/build/privacy-law-compliance
+  # Handled by: app/routes/webhooks.customers.data_request.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/data_request"
+  compliance_topics = ["customers/data_request"]
+
+  # Handled by: app/routes/webhooks.customers.redact.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customers/redact"
+  compliance_topics = ["customers/redact"]
+
+  # Handled by: app/routes/webhooks.shop.redact.tsx
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/shop/redact"
+  compliance_topics = ["shop/redact"]

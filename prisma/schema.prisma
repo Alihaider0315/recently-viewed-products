@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// Per-shop defaults for the Recently Viewed Products storefront block.
+// The theme editor settings on the block itself always win on the storefront;
+// these are the merchant's saved defaults + preferences managed in the admin.
+model RecentlyViewedSettings {
+  id             String   @id @default(cuid())
+  shop           String   @unique
+  heading        String   @default("Recently viewed")
+  maxItems       Int      @default(6)
+  showPrice      Boolean  @default(true)
+  showVendor     Boolean  @default(false)
+  showAddToCart  Boolean  @default(true)
+  showClearButton Boolean @default(true)
+  // Hex color (e.g. "#008060") used for the Add to cart button and links.
+  accentColor    String   @default("#008060")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
