@@ -87,3 +87,11 @@ install it on your dev store. Then:
 - Create the Partner app and fill in `client_id` (or `shopify app config link`).
 - Test against several themes (Dawn, Craft, Sense…) and on mobile.
 - Verify the block on product, home and cart templates.
+
+---
+
+## Built by Ali Haider
+
+Senior Full Stack Developer & WordPress expert from Karachi — founder of [Digitrix](https://digitrix.net) and [ToolsVato](https://toolsvato.com). 48+ live projects (24 WordPress/Shopify + 24 JavaScript/MERN), 7 free Shopify apps.
+
+Hire me / see the full portfolio: [alihaiderdev.netlify.app](https://alihaiderdev.netlify.app/?utm_source=github&utm_medium=referral)
