@@ -1,5 +1,12 @@
 # Recently Viewed Products — changelog
 
+## 2026-12-13 — Sale price + Save badge
+
+- Cards now show the real compare-at price (strikethrough) and a
+  "Save X%" badge when a viewed product is genuinely discounted;
+  merchant toggle "Show sale price + Save badge" (default on).
+  Honest pricing only — badge appears solely when compare-at > price.
+
 ## 2026-11-30 — MVP (App #6)
 
 - Theme app extension `extensions/recently-viewed/`: "Recently Viewed

@@ -91,7 +91,15 @@
     }
     body.appendChild(el("p", "rvp__name", product.title || ""));
     if (opts.showPrice && typeof product.price === "number") {
-      body.appendChild(el("p", "rvp__price", money(product.price, opts.moneyFormat)));
+      var priceRow = el("p", "rvp__price");
+      priceRow.appendChild(el("span", "rvp__price-now", money(product.price, opts.moneyFormat)));
+      var compareAt = product.compare_at_price;
+      if (opts.showSale && typeof compareAt === "number" && compareAt > product.price) {
+        priceRow.appendChild(el("s", "rvp__price-was", money(compareAt, opts.moneyFormat)));
+        var pct = Math.round((1 - product.price / compareAt) * 100);
+        if (pct > 0) priceRow.appendChild(el("span", "rvp__save", "Save " + pct + "%"));
+      }
+      body.appendChild(priceRow);
     }
     link.appendChild(body);
     card.appendChild(link);
@@ -139,6 +147,7 @@
       showVendor: root.dataset.showVendor === "true",
       showAddToCart: root.dataset.showAddToCart !== "false",
       showClear: root.dataset.showClear !== "false",
+      showSale: root.dataset.showSale !== "false",
       moneyFormat: root.dataset.moneyFormat || "${{amount}}",
     };
 

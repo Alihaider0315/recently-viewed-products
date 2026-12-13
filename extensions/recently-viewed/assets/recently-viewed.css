@@ -108,6 +108,22 @@
   margin: 0.15rem 0 0;
   font-size: 0.9rem;
   font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.rvp__price-was {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.rvp__save {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--rvp-accent);
 }
 
 .rvp__add {

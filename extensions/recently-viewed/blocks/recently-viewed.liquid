@@ -19,6 +19,7 @@
   data-show-vendor="{{ block.settings.show_vendor }}"
   data-show-add-to-cart="{{ block.settings.show_add_to_cart }}"
   data-show-clear="{{ block.settings.show_clear_button }}"
+  data-show-sale="{{ block.settings.show_sale_price }}"
   data-money-format="{{ shop.money_format | escape }}"
   style="--rvp-accent: {{ block.settings.accent_color | default: '#008060' }};"
   {{ block.shopify_attributes }}
@@ -51,6 +52,7 @@
     { "type": "checkbox", "id": "show_price", "label": "Show price", "default": true },
     { "type": "checkbox", "id": "show_vendor", "label": "Show vendor / brand", "default": false },
     { "type": "checkbox", "id": "show_add_to_cart", "label": "Show quick Add to cart button", "default": true },
+    { "type": "checkbox", "id": "show_sale_price", "label": "Show sale price + Save badge", "default": true },
     { "type": "checkbox", "id": "show_clear_button", "label": "Show Clear button", "default": true },
     { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#008060" }
   ],
