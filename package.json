@@ -31,8 +31,8 @@
     "@remix-run/serve": "^2.16.1",
     "@shopify/app-bridge-react": "^4.1.6",
     "@shopify/polaris": "^12.0.0",
-    "@shopify/shopify-app-remix": "^4.1.0",
-    "@shopify/shopify-app-session-storage-prisma": "^8.0.0",
+    "@shopify/shopify-app-remix": "^6.0.9",
+    "@shopify/shopify-app-session-storage-prisma": "^11.0.7",
     "isbot": "^5.1.0",
     "prisma": "^6.2.1",
     "react": "^18.2.0",
@@ -75,5 +75,5 @@
     "minimatch": "9.0.5",
     "vite": "^6.2.2"
   },
-  "description": "Recently Viewed Products for Shopify — remind shoppers of the products they already looked at and bring them back to buy, free, with no cookies or tracking"
+  "description": "Recently Viewed Products for Shopify \u2014 remind shoppers of the products they already looked at and bring them back to buy, free, with no cookies or tracking"
 }
